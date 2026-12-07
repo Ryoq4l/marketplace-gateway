@@ -80,6 +80,14 @@ spring:
               filters:
                 - StripPrefix=2
 
+            - id: inventory-service
+              uri: lb://marketplace-catalog
+              predicates:
+                - Path=/api/v1/inventory/**
+              filters:
+                - StripPrefix=2
+                - PreserveHostHeader
+
             - id: order-docs
               uri: lb://marketplace-order
               predicates:

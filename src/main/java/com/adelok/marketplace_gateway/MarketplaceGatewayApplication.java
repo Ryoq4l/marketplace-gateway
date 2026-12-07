@@ -15,12 +15,12 @@ public class MarketplaceGatewayApplication {
     public static void main(String[] args) {
         SpringApplication.run(MarketplaceGatewayApplication.class, args);
     }
-
     @Bean
     public CorsWebFilter corsWebFilter() {
         CorsConfiguration config = new CorsConfiguration();
         config.addAllowedOrigin("http://localhost:8080");
         config.addAllowedOrigin("http://localhost:19000");
+        config.addAllowedOrigin("http://localhost:5173");
         config.addAllowedMethod("*");
         config.addAllowedHeader("*");
         config.setAllowCredentials(true);
